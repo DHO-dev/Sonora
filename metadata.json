@@ -1,0 +1,6 @@
+{
+  "name": "Sonora",
+  "description": "Application de streaming musical gratuit et d'écoute hors ligne avec playlists personnalisées, recommandations intelligentes et mode sombre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
