@@ -21,14 +21,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.WifiOff
+import com.example.ui.theme.SonoraIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -168,7 +164,7 @@ fun HomeScreen(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.WifiOff,
+                                        imageVector = SonoraIcons.WifiOff,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.secondary,
                                         modifier = Modifier.size(12.dp),
@@ -191,7 +187,7 @@ fun HomeScreen(
                         .testTag("edit_tastes_button"),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Tune,
+                        imageVector = SonoraIcons.Tune,
                         contentDescription = "Personnaliser mes goûts",
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -220,7 +216,7 @@ fun HomeScreen(
                     )
                     QuickTileCard(
                         title = "Hors ligne (${downloadedTracks.size})",
-                        icon = Icons.Rounded.DownloadForOffline,
+                        icon = SonoraIcons.DownloadForOffline,
                         accentColor = MaterialTheme.colorScheme.secondary,
                         onClick = onOpenDownloadsTab,
                         modifier = Modifier.weight(1f),
@@ -260,7 +256,7 @@ fun HomeScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
+                        imageVector = SonoraIcons.AutoAwesome,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp),
@@ -451,7 +447,7 @@ fun HomeScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.DownloadForOffline,
+                                imageVector = SonoraIcons.DownloadForOffline,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(40.dp),
@@ -633,7 +629,7 @@ private fun QuickPlaylistTile(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.LibraryMusic,
+                        imageVector = SonoraIcons.LibraryMusicRounded,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -789,7 +785,7 @@ private fun MixDetailSheet(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.DownloadForOffline,
+                                imageVector = SonoraIcons.DownloadForOffline,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp),

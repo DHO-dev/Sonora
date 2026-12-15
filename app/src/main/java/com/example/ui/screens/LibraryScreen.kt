@@ -21,11 +21,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.WifiOff
+import com.example.ui.theme.SonoraIcons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -139,7 +136,7 @@ fun LibraryScreen(
                             modifier = Modifier.weight(1f),
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.WifiOff,
+                                imageVector = SonoraIcons.WifiOff,
                                 contentDescription = null,
                                 tint = if (offlineModeEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -244,7 +241,7 @@ fun LibraryScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.DownloadForOffline,
+                                imageVector = SonoraIcons.DownloadForOffline,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.secondary,
                                 modifier = Modifier.size(26.dp),
@@ -307,7 +304,7 @@ fun LibraryScreen(
                                         verticalArrangement = Arrangement.spacedBy(8.dp),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.LibraryMusic,
+                                            imageVector = SonoraIcons.LibraryMusicRounded,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(36.dp),
@@ -360,7 +357,7 @@ fun LibraryScreen(
                                         modifier = Modifier.minimumInteractiveComponentSize(),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.DeleteOutline,
+                                            imageVector = SonoraIcons.DeleteOutline,
                                             contentDescription = "Supprimer la playlist",
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -399,7 +396,7 @@ fun LibraryScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.DownloadForOffline,
+                                        imageVector = SonoraIcons.DownloadForOffline,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp),

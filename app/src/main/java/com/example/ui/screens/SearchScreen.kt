@@ -20,8 +20,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Search
+import com.example.ui.theme.SonoraIcons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -182,7 +182,7 @@ fun SearchScreen(
                                 modifier = Modifier.align(Alignment.TopStart),
                             )
                             Icon(
-                                imageVector = Icons.Rounded.MusicNote,
+                                imageVector = SonoraIcons.MusicNote,
                                 contentDescription = null,
                                 tint = Color.White.copy(alpha = 0.28f),
                                 modifier = Modifier

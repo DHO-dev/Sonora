@@ -29,10 +29,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -93,8 +91,14 @@ import com.example.ui.screens.LibraryFilter
 import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.PlaylistDetailScreen
 import com.example.ui.screens.SearchScreen
+import coil.Coil
+import coil.ImageLoader
+import coil.disk.DiskCache
+import coil.memory.MemoryCache
+import com.example.ui.theme.SonoraIcons
 import com.example.ui.theme.SonoraTheme
 import com.example.ui.viewmodel.SonoraViewModel
+import java.io.File
 
 private object Routes {
     const val HOME = "home"
@@ -118,6 +122,23 @@ class MainActivity : ComponentActivity() {
 
         // Initialize Firebase App Check with launch intent before any UI or ViewModels.
         configureAppCheck(this, intent)
+
+        Coil.setImageLoader {
+            ImageLoader.Builder(applicationContext)
+                .memoryCache {
+                    MemoryCache.Builder(applicationContext)
+                        .maxSizePercent(0.20)
+                        .build()
+                }
+                .diskCache {
+                    DiskCache.Builder()
+                        .directory(File(applicationContext.cacheDir, "coil_cover_cache"))
+                        .maxSizeBytes(50L * 1024L * 1024L)
+                        .build()
+                }
+                .respectCacheHeaders(false)
+                .build()
+        }
 
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
@@ -150,7 +171,7 @@ private fun SonoraMainShell() {
                 val roomDb = SonoraDatabase.getInstance(app)
                 val offlinePrefs = OfflinePreferences(app)
                 val libraryRepo = LocalMusicLibraryRepository(roomDb.libraryDao(), offlinePrefs)
-                val catalogRepo = MusicCatalogRepository()
+                val catalogRepo = MusicCatalogRepository(cacheDir = app.cacheDir)
                 val downloadRepo = DownloadRepository(app, roomDb.downloadedTrackDao())
                 val aiService = AiRecommendationService()
                 val playerController = PlayerController(
@@ -225,7 +246,7 @@ private fun SonoraMainShell() {
         listOf(
             NavTab(Routes.HOME, "Accueil", Icons.Filled.Home, Icons.Outlined.Home, "nav_home"),
             NavTab(Routes.SEARCH, "Rechercher", Icons.Filled.Search, Icons.Outlined.Search, "nav_search"),
-            NavTab(Routes.LIBRARY, "Bibliothèque", Icons.Filled.LibraryMusic, Icons.Outlined.LibraryMusic, "nav_library"),
+            NavTab(Routes.LIBRARY, "Bibliothèque", SonoraIcons.LibraryMusicFilled, SonoraIcons.LibraryMusicOutlined, "nav_library"),
         )
     }
 

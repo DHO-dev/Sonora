@@ -164,7 +164,7 @@ class SonoraViewModel(
         _selectedHomeGenre.value = genre
         viewModelScope.launch {
             _rawTrendingTracks.value = UiState.Loading
-            val result = catalogRepository.fetchTrendingTracks(genre = genre, limit = 25)
+            val result = catalogRepository.fetchTrendingTracks(genre = genre, limit = 15)
             _rawTrendingTracks.value = result.fold(
                 onSuccess = { UiState.Success(it) },
                 onFailure = { err ->
@@ -190,7 +190,7 @@ class SonoraViewModel(
         }
         viewModelScope.launch {
             _rawSearchTracks.value = UiState.Loading
-            val result = catalogRepository.searchTracks(clean, limit = 25)
+            val result = catalogRepository.searchTracks(clean, limit = 18)
             _rawSearchTracks.value = result.fold(
                 onSuccess = { UiState.Success(it) },
                 onFailure = { err ->
@@ -218,9 +218,9 @@ class SonoraViewModel(
                     val hydratedMixes = coroutineScope {
                         mixes.map { mix ->
                             async {
-                                val tracks = catalogRepository.searchTracks(mix.searchQuery, limit = 10)
+                                val tracks = catalogRepository.searchTracks(mix.searchQuery, limit = 6)
                                     .getOrElse {
-                                        catalogRepository.fetchTrendingTracks(genre = mix.genre, limit = 10)
+                                        catalogRepository.fetchTrendingTracks(genre = mix.genre, limit = 6)
                                             .getOrDefault(emptyList())
                                     }
                                 mix.copy(tracks = tracks)

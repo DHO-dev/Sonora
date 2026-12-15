@@ -21,11 +21,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Shuffle
+import com.example.ui.theme.SonoraIcons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -134,7 +132,7 @@ fun PlaylistDetailScreen(
                             modifier = Modifier.minimumInteractiveComponentSize(),
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.DeleteOutline,
+                                imageVector = SonoraIcons.DeleteOutline,
                                 contentDescription = "Supprimer la playlist",
                                 tint = MaterialTheme.colorScheme.error,
                             )
@@ -194,7 +192,7 @@ fun PlaylistDetailScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Rounded.DownloadForOffline,
+                                imageVector = SonoraIcons.DownloadForOffline,
                                 contentDescription = "Télécharger toute la playlist",
                                 tint = MaterialTheme.colorScheme.primary,
                             )
@@ -213,7 +211,7 @@ fun PlaylistDetailScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Rounded.Shuffle,
+                                imageVector = SonoraIcons.Shuffle,
                                 contentDescription = "Lecture aléatoire",
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )

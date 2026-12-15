@@ -1,21 +1,18 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Keep annotations, generic signatures, and enclosing methods for Retrofit, Moshi, and Room
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Keep DTOs and generated Moshi JsonAdapters
+-keep class com.example.data.remote.** { *; }
+-keep class * extends com.squareup.moshi.JsonAdapter {
+    public <init>(com.squareup.moshi.Moshi);
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Keep Room entities, DAOs, and Database implementations
+-keep class com.example.data.local.** { *; }
+-keep class com.example.model.** { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep Media3 PlaybackService referenced in AndroidManifest.xml
+-keep class com.example.player.PlaybackService { *; }
+
+# Keep Kotlin Metadata when needed by libraries
+-keep class kotlin.Metadata { *; }

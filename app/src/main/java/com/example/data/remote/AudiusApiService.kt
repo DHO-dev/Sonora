@@ -24,10 +24,11 @@ data class AudiusTrackDto(
 ) {
     fun toDomainTrack(baseStreamHost: String = "https://api.audius.co"): Track? {
         if (id.isBlank() || title.isNullOrBlank()) return null
-        val art = artwork?.large
-            ?: artwork?.medium
+        val art = artwork?.medium
             ?: artwork?.small
+            ?: artwork?.large
             ?: user?.profilePicture?.medium
+            ?: user?.profilePicture?.small
             ?: ""
         return Track(
             id = id,

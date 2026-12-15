@@ -22,19 +22,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Repeat
-import androidx.compose.material.icons.rounded.RepeatOne
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
+import com.example.ui.theme.SonoraIcons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -158,7 +151,7 @@ fun FullPlayerScreen(
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.PlaylistAdd,
+                        imageVector = SonoraIcons.PlaylistAdd,
                         contentDescription = "Ajouter à une playlist",
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
@@ -236,7 +229,7 @@ fun FullPlayerScreen(
                                 modifier = Modifier.minimumInteractiveComponentSize(),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.DownloadForOffline,
+                                    imageVector = SonoraIcons.DownloadForOffline,
                                     contentDescription = "Télécharger hors ligne",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -309,7 +302,7 @@ fun FullPlayerScreen(
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Shuffle,
+                        imageVector = SonoraIcons.Shuffle,
                         contentDescription = "Aléatoire",
                         tint = if (playerState.isShuffleEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -320,7 +313,7 @@ fun FullPlayerScreen(
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.SkipPrevious,
+                        imageVector = SonoraIcons.SkipPrevious,
                         contentDescription = "Précédent",
                         tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.size(38.dp),
@@ -345,7 +338,7 @@ fun FullPlayerScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = if (playerState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                imageVector = if (playerState.isPlaying) SonoraIcons.Pause else Icons.Rounded.PlayArrow,
                                 contentDescription = if (playerState.isPlaying) "Pause" else "Lecture",
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(38.dp),
@@ -359,7 +352,7 @@ fun FullPlayerScreen(
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.SkipNext,
+                        imageVector = SonoraIcons.SkipNext,
                         contentDescription = "Suivant",
                         tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.size(38.dp),
@@ -371,9 +364,9 @@ fun FullPlayerScreen(
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
                     val repeatIcon = if (playerState.repeatMode == Player.REPEAT_MODE_ONE) {
-                        Icons.Rounded.RepeatOne
+                        SonoraIcons.RepeatOne
                     } else {
-                        Icons.Rounded.Repeat
+                        SonoraIcons.Repeat
                     }
                     val repeatTint = if (playerState.repeatMode != Player.REPEAT_MODE_OFF) {
                         MaterialTheme.colorScheme.primary

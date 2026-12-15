@@ -3,16 +3,24 @@ package com.example.data.remote
 import android.util.Log
 import com.example.model.Track
 import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.CancellationException
+import okhttp3.Cache
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import java.io.File
 import java.util.concurrent.TimeUnit
 
-class MusicCatalogRepository {
+class MusicCatalogRepository(
+    private val cacheDir: File? = null,
+) {
     private val okHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            .apply {
+                if (cacheDir != null) {
+                    cache(Cache(File(cacheDir, "audius_http_cache"), 15L * 1024L * 1024L))
+                }
+            }
             .followRedirects(true)
             .followSslRedirects(true)
             .connectTimeout(15, TimeUnit.SECONDS)
@@ -21,9 +29,7 @@ class MusicCatalogRepository {
     }
 
     private val moshi: Moshi by lazy {
-        Moshi.Builder()
-            .addLast(KotlinJsonAdapterFactory())
-            .build()
+        Moshi.Builder().build()
     }
 
     private val primaryApi: AudiusApiService by lazy {

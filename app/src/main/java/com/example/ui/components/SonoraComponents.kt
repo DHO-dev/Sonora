@@ -23,17 +23,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.DownloadForOffline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.SkipNext
+import com.example.ui.theme.SonoraIcons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -163,7 +158,7 @@ fun TrackListItem(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.GraphicEq,
+                        imageVector = SonoraIcons.GraphicEq,
                         contentDescription = "Lecture en cours",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(24.dp),
@@ -241,7 +236,7 @@ fun TrackListItem(
                         .testTag("remove_download_${track.id}"),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.DeleteOutline,
+                        imageVector = SonoraIcons.DeleteOutline,
                         contentDescription = "Supprimer le téléchargement",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
@@ -269,7 +264,7 @@ fun TrackListItem(
                         .testTag("download_track_${track.id}"),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.DownloadForOffline,
+                        imageVector = SonoraIcons.DownloadForOffline,
                         contentDescription = "Télécharger hors ligne",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(21.dp),
@@ -284,7 +279,7 @@ fun TrackListItem(
                 modifier = Modifier.minimumInteractiveComponentSize(),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.DeleteOutline,
+                    imageVector = SonoraIcons.DeleteOutline,
                     contentDescription = "Retirer de la playlist",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),
@@ -298,7 +293,7 @@ fun TrackListItem(
                     .testTag("add_playlist_${track.id}"),
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.PlaylistAdd,
+                    imageVector = SonoraIcons.PlaylistAdd,
                     contentDescription = "Ajouter à une playlist",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(22.dp),
@@ -404,7 +399,7 @@ fun MiniPlayerBar(
                         )
                     } else {
                         Icon(
-                            imageVector = if (playerState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            imageVector = if (playerState.isPlaying) SonoraIcons.Pause else Icons.Rounded.PlayArrow,
                             contentDescription = if (playerState.isPlaying) "Pause" else "Lecture",
                             tint = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(28.dp),
@@ -416,7 +411,7 @@ fun MiniPlayerBar(
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.SkipNext,
+                        imageVector = SonoraIcons.SkipNext,
                         contentDescription = "Suivant",
                         tint = MaterialTheme.colorScheme.onSurface,
                     )
